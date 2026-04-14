@@ -1,0 +1,24 @@
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-icon">GK</span>
+          <span class="logo-text">Ganesh Kumar</span>
+        </div>
+        <p class="footer-tagline">Building scalable web solutions with modern technologies.</p>
+      </div>
+
+      <nav class="footer-nav">
+        @for (link of navLinks; track link) {
+          <button class="footer-link" (click)="navigate(link)">{{ link }}</button>
+        }
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© {{ year }} Ganesh Kumar. All Rights Reserved.</p>
+      <!-- <p class="footer-made">Built with <span class="heart">♥</span> using Angular 21 & Spring Boot</p> -->
+    </div>
+  </div>
+</footer>

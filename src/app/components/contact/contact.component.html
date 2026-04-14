@@ -1,0 +1,121 @@
+<section id="contact" class="contact-section">
+  <div class="section-container">
+    <div class="section-header">
+      <div class="section-label">Contact Me</div>
+      <h2 class="section-title">Let's <span class="highlight">work together</span></h2>
+      <p class="section-sub">Have a project in mind? I'd love to hear from you. Send me a message!</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3 class="info-heading">Get In Touch</h3>
+        <p class="info-sub">I'm currently open to new opportunities. Whether you have a question or just want to say hi — my inbox is always open!</p>
+
+        <div class="info-cards">
+          @for (info of contactInfo; track info.label) {
+            <a [href]="info.href" class="info-card">
+              <div class="info-icon"><i [class]="info.icon"></i></div>
+              <div class="info-text">
+                <span class="info-label">{{ info.label }}</span>
+                <span class="info-value">{{ info.value }}</span>
+              </div>
+            </a>
+          }
+        </div>
+
+        <div class="social-row">
+          @for (link of socialLinks; track link.label) {
+            <a [href]="link.url" target="_blank" class="social-link" [attr.aria-label]="link.label">
+              <i [class]="link.icon"></i>
+            </a>
+          }
+        </div>
+      </div>
+
+      <div class="contact-form-wrapper">
+        <form class="contact-form" #contactForm="ngForm" (ngSubmit)="onSubmit(contactForm)" novalidate>
+
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input
+              id="name" name="name" type="text"
+              placeholder="Ganesh Kumar"
+              [(ngModel)]="formData.name"
+              required minlength="2"
+              #nameField="ngModel"
+              [class.invalid]="nameField.invalid && nameField.touched">
+          </div>
+
+          <div class="form-group">
+            <label for="email">Your Email</label>
+            <div class="input-with-button">
+              <input
+                id="email" name="email" type="email"
+                placeholder="ganesh@example.com"
+                [(ngModel)]="formData.email"
+                required email
+                [disabled]="isEmailVerified()"
+                #emailField="ngModel"
+                [class.invalid]="emailField.invalid && emailField.touched">
+              
+              @if (!isEmailVerified()) {
+                <button type="button" class="verify-request-btn" 
+                        (click)="sendOtpRequest()" 
+                        [disabled]="emailField.invalid || isOtpLoading()">
+                  {{ otpSent() ? 'Resend' : 'Verify' }}
+                </button>
+              } @else {
+                <span class="verified-badge"><i class="fas fa-check-circle"></i> Verified</span>
+              }
+            </div>
+          </div>
+
+          @if (otpSent() && !isEmailVerified()) {
+            <div class="form-group otp-group">
+              <label for="otp">Enter 4-Digit OTP</label>
+              <div class="input-with-button">
+                <input
+                  id="otp" name="otp" type="text" maxlength="4"
+                  placeholder="0000"
+                  [(ngModel)]="userEnteredOtp"
+                  class="otp-input">
+                <button type="button" class="confirm-btn" (click)="verifyOtp()">
+                  Confirm
+                </button>
+              </div>
+            </div>
+          }
+
+          <div class="form-group">
+            <label for="message">Your Message</label>
+            <textarea
+              id="message" name="message"
+              placeholder="Tell me about your project..."
+              [(ngModel)]="formData.message"
+              required minlength="10"
+              rows="5"
+              #messageField="ngModel"
+              [class.invalid]="messageField.invalid && messageField.touched">
+            </textarea>
+          </div>
+
+          @if (status() !== 'idle') {
+            <div class="status-msg" [class.success]="status() === 'success'" [class.error]="status() === 'error'">
+              <i [class]="status() === 'success' ? 'fas fa-check-circle' : 'fas fa-exclamation-circle'"></i>
+              {{ statusMessage() }}
+            </div>
+          }
+
+          <button type="submit" class="submit-btn" [disabled]="isLoading() || !isEmailVerified()">
+            @if (isLoading()) {
+              <i class="fas fa-spinner fa-spin"></i> Sending...
+            } @else {
+              <i class="fas fa-paper-plane"></i> Send Message
+            }
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>

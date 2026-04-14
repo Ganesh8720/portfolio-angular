@@ -1,0 +1,62 @@
+<section id="about" class="about-section">
+  <div class="section-container">
+    <div class="about-grid">
+
+      <!-- Left: Bio -->
+      <div class="about-left">
+        <div class="section-label">About Me</div>
+        <h2 class="section-title">
+          Passionate Full Stack Developer who loves to
+          <span class="highlight">build</span> real-world solutions.
+        </h2>
+        <p class="about-desc">
+          I am a Computer Science graduate skilled in Java, JavaScript, Angular, SpringBoot
+          and MySQL. I enjoy creating efficient, user-friendly applications and
+          constantly learning new technologies.
+        </p>
+
+        <div class="tags">
+          @for (tag of tags; track tag) {
+            <span class="tag"><i class="fas fa-check-circle"></i> {{ tag }}</span>
+          }
+        </div>
+
+        <div class="skills-list">
+          <h3 class="skills-heading">Technical Skills</h3>
+          @for (skill of skills; track skill.name) {
+            <div class="skill-row">
+              <div class="skill-meta">
+                <span class="skill-name">{{ skill.name }}</span>
+                <span class="skill-percent">{{ skill.level }}%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-fill" [style.width.%]="skill.level"></div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Right: Timeline -->
+      <div class="about-right">
+        <div class="section-label">My Journey</div>
+        <div class="timeline">
+          @for (item of timeline; track item.title; let last = $last) {
+            <div class="timeline-item">
+              <div class="timeline-icon">
+                <i [class]="item.icon"></i>
+              </div>
+              <div class="timeline-connector" [class.hidden]="last"></div>
+              <div class="timeline-card">
+                <span class="timeline-period">{{ item.period }}</span>
+                <h4 class="timeline-title">{{ item.title }}</h4>
+                <p class="timeline-desc">{{ item.description }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

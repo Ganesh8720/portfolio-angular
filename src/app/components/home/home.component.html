@@ -1,0 +1,88 @@
+<section id="home" class="home-section">
+  <div class="hero-bg">
+    <div class="grid-overlay"></div>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+  </div>
+
+  <div class="hero-container">
+    <div class="hero-content">
+      <div class="greeting-tag">
+        <span class="dot"></span> Available for work
+      </div>
+
+      <h1 class="hero-title">
+        Hi, I'm <span class="name-highlight">Ganesh Kumar</span>
+      </h1>
+
+      <h2 class="hero-role">
+        <span class="typed-text">{{ displayedText() }}</span><span class="cursor">|</span>
+      </h2>
+
+      <p class="hero-description">
+        I build <strong>secure, scalable,</strong>
+        and <strong></strong> web applications using 
+        modern technologies like Angular,  
+        Java, Spring Boot, JavaScript, TypeScript,
+         MySQL, and JWT.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn-primary" (click)="navigate('projects')">
+          View My Work <i class="fas fa-arrow-right"></i>
+        </button>
+        <button class="btn-secondary" (click)="navigate('contact')">
+          <i class="fas fa-envelope"></i> Contact Me
+        </button>
+      </div>
+
+      <div class="social-links">
+        @for (link of socialLinks; track link.label) {
+          <a [href]="link.url" target="_blank" [attr.aria-label]="link.label" class="social-link">
+            <i [class]="link.icon"></i>
+          </a>
+        }
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="profile-wrapper">
+        <div class="profile-ring ring-1"></div>
+        <div class="profile-ring ring-2"></div>
+        <div class="profile-image">
+          <img src="assets/profile.webp" alt="My Profile" />
+        </div>
+        <div class="floating-badge badge-react">
+          <i class="fab fa-angular"></i> Angular
+        </div>
+        <div class="floating-badge badge-java">
+          <i class="fab fa-java"></i> Java
+        </div>
+        <div class="floating-badge badge-node">
+          <i class="fas fa-leaf"></i> SpringBoot
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tech-ticker-wrapper">
+    <p class="ticker-label">Tech Stack</p>
+    <div class="tech-ticker">
+      <div class="ticker-track">
+        @for (tech of techStack; track tech.name) {
+          <div class="tech-chip">
+            <i [class]="tech.icon" [style.color]="tech.color"></i>
+            <span>{{ tech.name }}</span>
+          </div>
+        }
+        
+        @for (tech of techStack; track tech.name + '_dup') {
+          <div class="tech-chip">
+            <i [class]="tech.icon" [style.color]="tech.color"></i>
+            <span>{{ tech.name }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,49 @@
+<section id="projects" class="projects-section">
+  <div class="section-container">
+    <div class="section-header">
+      <div class="section-label">Projects</div>
+      <h2 class="section-title">Some of my <span class="highlight">recent work</span></h2>
+      <p class="section-sub">A selection of projects I've built — from full-stack apps to REST APIs.</p>
+    </div>
+
+    <div class="filter-bar">
+      @for (f of filters; track f) {
+        <button class="filter-btn" [class.active]="activeFilter === f" (click)="setFilter(f)">
+          {{ f }}
+        </button>
+      }
+    </div>
+
+    <div class="projects-grid">
+      @for (project of filteredProjects; track project.title) {
+        <div class="project-card" [class.featured]="project.featured">
+          @if (project.featured) {
+            <span class="featured-badge">⭐ Featured</span>
+          }
+          <div class="project-header">
+            <div class="project-icon"><i class="fas fa-code"></i></div>
+            <div class="project-links">
+              <a [href]="project.github" target="_blank" class="icon-link" title="GitHub">
+                <i class="fab fa-github"></i>
+              </a>
+              @if (project.live) {
+                <a [href]="project.live" target="_blank" class="icon-link" title="Live Demo">
+                  <i class="fas fa-external-link-alt"></i>
+                </a>
+              }
+            </div>
+          </div>
+
+          <h3 class="project-title">{{ project.title }}</h3>
+          <p class="project-desc">{{ project.description }}</p>
+
+          <div class="project-tags">
+            @for (tag of project.tags; track tag) {
+              <span class="project-tag">{{ tag }}</span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

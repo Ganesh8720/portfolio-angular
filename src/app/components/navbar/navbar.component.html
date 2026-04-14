@@ -1,0 +1,31 @@
+<nav class="navbar" [class.scrolled]="isScrolled()">
+  <div class="nav-container">
+    <div class="nav-logo" (click)="navigate('home')">
+      <span class="logo-icon">GK</span>
+      <span class="logo-text">Ganesh Kumar</span>
+    </div>
+
+    <ul class="nav-links" [class.open]="isMobileMenuOpen()">
+      @for (link of navLinks; track link.id) {
+        <li>
+          <button
+            class="nav-btn"
+            [class.active]="activeSection() === link.id"
+            (click)="navigate(link.id)">
+            {{ link.label }}
+          </button>
+        </li>
+      }
+      
+    </ul>
+
+    <!-- <div class="nav-actions">
+      <button class="resume-btn desktop-resume" (click)="downloadResume()">
+        <i class="fas fa-download"></i> Download Resume
+      </button>
+      <button class="hamburger" (click)="toggleMobileMenu()" [class.open]="isMobileMenuOpen()">
+        <span></span><span></span><span></span>
+      </button>
+    </div> -->
+  </div>
+</nav>

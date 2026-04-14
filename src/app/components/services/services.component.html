@@ -1,0 +1,29 @@
+<section id="services" class="services-section">
+  <div class="section-container">
+    <div class="section-header">
+      <div class="section-label">Services</div>
+      <h2 class="section-title">What I can <span class="highlight">do for you</span></h2>
+      <p class="section-sub">From concept to deployment — I handle every layer of your application.</p>
+    </div>
+
+    <div class="services-grid">
+      @for (service of services; track service.title) {
+        <div class="service-card">
+          <div class="service-top">
+            <div class="service-icon">
+              <i [class]="service.icon"></i>
+            </div>
+            <span class="service-count">{{ service.count }}</span>
+          </div>
+          <h3 class="service-title">{{ service.title }}</h3>
+          <p class="service-desc">{{ service.description }}</p>
+          <ul class="feature-list">
+            @for (feature of service.features; track feature) {
+              <li><i class="fas fa-check"></i> {{ feature }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </div>
+</section>

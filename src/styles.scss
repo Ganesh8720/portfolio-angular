@@ -1,1 +1,87 @@
-/* You can add global styles to this file, and also import other style files */
+/* ========================
+   GLOBAL DESIGN TOKENS
+   ======================== */
+:root {
+  --accent:        #5290FF;
+  --accent-2:      #9B64FF;
+  --bg-primary:    #09090F;
+  --bg-secondary:  #0F0F1A;
+  --text-primary:  #F0EFF8;
+  --text-secondary:#A09EBB;
+  --text-muted:    #5E5C74;
+  --border:        rgba(255,255,255,0.08);
+  --radius-sm:     8px;
+  --radius-md:     12px;
+  --radius-lg:     18px;
+}
+
+/* ========================
+   RESET & BASE
+   ======================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ========================
+   SCROLLBAR
+   ======================== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--accent), var(--accent-2));
+  border-radius: 3px;
+}
+
+/* ========================
+   SELECTION
+   ======================== */
+::selection {
+  background: rgba(82, 144, 255, 0.3);
+  color: var(--text-primary);
+}
+
+/* ========================
+   TYPOGRAPHY RESETS
+   ======================== */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Syne', sans-serif;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+a { color: inherit; }
+
+button { font-family: 'DM Sans', sans-serif; }
+
+img { max-width: 100%; display: block; }
+
+/* ========================
+   UTILITY CLASSES
+   ======================== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  border: 0;
+}
